@@ -1,0 +1,98 @@
+{
+  "id": "memory-mv2",
+  "kind": "memory",
+  "name": "MV2 Brain Memory",
+  "description": "Production memory plugin using MV2 brain + Graph DB with auto-recall/capture",
+  "version": "0.2.0",
+  "author": "OpenClaw Team",
+  "entry": "src/index.ts",
+  "uiHints": {
+    "brainPath": {
+      "label": "Brain File Path",
+      "placeholder": "~/.openclaw/workspace/ashrf_brain.mv2",
+      "help": "Path to the MV2 brain file"
+    },
+    "graphPath": {
+      "label": "Graph Database Path",
+      "placeholder": "~/.openclaw/workspace/ashrf_graph.db",
+      "help": "Path to the Graph DB file for relationships",
+      "advanced": true
+    },
+    "autoRecall": {
+      "label": "Auto-Recall",
+      "help": "Automatically inject relevant memories before agent starts"
+    },
+    "autoCapture": {
+      "label": "Auto-Capture",
+      "help": "Automatically capture important information from conversations"
+    },
+    "importanceThreshold": {
+      "label": "Importance Threshold",
+      "placeholder": "0.5",
+      "help": "Minimum importance score (0-1) to include in results"
+    },
+    "recallLimit": {
+      "label": "Recall Limit",
+      "placeholder": "3",
+      "help": "Max memories to recall per query",
+      "advanced": true
+    },
+    "captureMaxChars": {
+      "label": "Capture Max Chars",
+      "placeholder": "2000",
+      "help": "Maximum message length eligible for auto-capture",
+      "advanced": true
+    },
+    "jinxMemPath": {
+      "label": "jinx-mem Binary Path",
+      "placeholder": "auto-detect",
+      "help": "Path to jinx-mem binary (auto-detected if not set)",
+      "advanced": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "brainPath": {
+        "type": "string",
+        "description": "Path to the .mv2 brain file",
+        "default": "~/.openclaw/workspace/ashrf_brain.mv2"
+      },
+      "graphPath": {
+        "type": "string",
+        "description": "Path to the Graph DB file",
+        "default": "~/.openclaw/workspace/ashrf_graph.db"
+      },
+      "autoRecall": {
+        "type": "boolean",
+        "description": "Enable automatic context recall before agent starts",
+        "default": true
+      },
+      "autoCapture": {
+        "type": "boolean",
+        "description": "Enable automatic fact capture from conversations",
+        "default": true
+      },
+      "importanceThreshold": {
+        "type": "number",
+        "description": "Minimum importance score (0-1) to capture",
+        "default": 0.5
+      },
+      "recallLimit": {
+        "type": "number",
+        "description": "Max memories to recall per query",
+        "default": 3
+      },
+      "captureMaxChars": {
+        "type": "number",
+        "description": "Maximum message length eligible for auto-capture",
+        "default": 2000
+      },
+      "jinxMemPath": {
+        "type": "string",
+        "description": "Path to jinx-mem binary (auto-detected if not set)"
+      }
+    },
+    "required": ["brainPath", "graphPath"]
+  }
+}
